@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinesh Subramaniam Ramesh — Electronics & Embedded Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0d0d0b;
+    --bg2: #141412;
+    --bg3: #1c1c19;
+    --line: rgba(255,255,255,0.08);
+    --line2: rgba(255,255,255,0.14);
+    --text: #e8e4d9;
+    --muted: #7a7870;
+    --soft: #b0ac9f;
+    --accent: #c8b88a;
+    --accent2: #8a7a5a;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid transparent;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(13,13,11,0.93);
+    backdrop-filter: blur(12px);
+    border-bottom-color: var(--line);
+  }
+  .nav-logo {
+    font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); font-family: 'DM Mono', monospace; font-weight: 300;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 0 4rem 6rem; position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 30%, rgba(200,184,138,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(138,122,90,0.05) 0%, transparent 60%);
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+  .hero-name {
+    font-size: clamp(3.5rem, 9vw, 8.5rem); font-weight: 300;
+    line-height: 0.95; letter-spacing: -0.02em;
+    opacity: 0; animation: fadeUp 0.9s ease forwards 0.4s;
+  }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-title {
+    margin-top: 1.25rem; font-size: 1.1rem; font-weight: 300;
+    color: var(--soft); letter-spacing: 0.05em;
+    font-family: 'DM Mono', monospace;
+    opacity: 0; animation: fadeUp 0.9s ease forwards 0.55s;
+  }
+  .hero-tagline {
+    margin-top: 1rem; font-size: 1.2rem; font-weight: 300;
+    color: var(--soft); max-width: 580px;
+    opacity: 0; animation: fadeUp 0.9s ease forwards 0.65s;
+  }
+  .hero-cta {
+    margin-top: 2.5rem; display: flex; gap: 1.5rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.9s ease forwards 0.8s;
+  }
+  .btn {
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.75rem 1.75rem; text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-primary {
+    background: var(--accent); color: var(--bg);
+  }
+  .btn-primary:hover { background: #ddd0a8; }
+  .btn-outline {
+    border: 1px solid var(--line2); color: var(--soft);
+  }
+  .btn-outline:hover { border-color: var(--accent2); color: var(--text); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; right: 4rem;
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+    writing-mode: vertical-rl; display: flex; align-items: center; gap: 0.75rem;
+    opacity: 0; animation: fadeIn 1s ease forwards 1.2s;
+  }
+  .hero-scroll::before {
+    content: ''; display: block; width: 1px; height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--accent2));
+  }
+
+  /* SECTIONS */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 3rem; display: flex; align-items: center; gap: 1.5rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--accent2);
+  }
+  .section-title {
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 300;
+    line-height: 1.1; margin-bottom: 2.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* ABOUT */
+  #about { border-top: 1px solid var(--line); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.3fr; gap: 6rem; align-items: start;
+  }
+  .about-text p {
+    color: var(--soft); font-size: 1.1rem; margin-bottom: 1.25rem; font-weight: 300;
+  }
+  .about-text p:first-child { color: var(--text); font-size: 1.2rem; }
+  .about-aside { padding-top: 3.5rem; }
+  .about-stat {
+    border-top: 1px solid var(--line); padding: 1.1rem 0;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .about-stat-label {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  }
+  .about-stat-val { font-size: 1.35rem; font-weight: 300; color: var(--accent); }
+
+  /* EXPERIENCE */
+  #experience { border-top: 1px solid var(--line); background: var(--bg2); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0.5rem; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--accent2), transparent);
+  }
+  .timeline-item {
+    position: relative; padding: 0 0 3.5rem 2.5rem;
+    opacity: 0; transform: translateX(-12px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -4px; top: 0.6rem;
+    width: 9px; height: 9px; border-radius: 50%;
+    border: 1px solid var(--accent2); background: var(--bg2);
+  }
+  .timeline-date {
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem;
+  }
+  .timeline-role { font-size: 1.45rem; font-weight: 300; margin-bottom: 0.2rem; }
+  .timeline-role em { font-style: italic; color: var(--accent); }
+  .timeline-company {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.75rem;
+  }
+  .timeline-desc { color: var(--soft); font-size: 1rem; max-width: 640px; font-weight: 300; }
+  .timeline-desc ul { padding-left: 1.2rem; margin-top: 0.4rem; }
+  .timeline-desc li { margin-bottom: 0.3rem; }
+  .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+  .timeline-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 0.2rem 0.55rem;
+  }
+
+  /* EDUCATION */
+  #education { border-top: 1px solid var(--line); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .edu-card {
+    background: var(--bg2); border: 1px solid var(--line); padding: 2rem;
+    transition: border-color 0.3s;
+  }
+  .edu-card:hover { border-color: var(--line2); }
+  .edu-degree { font-size: 1.2rem; font-weight: 300; margin-bottom: 0.4rem; }
+  .edu-degree em { font-style: italic; color: var(--accent); }
+  .edu-school {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.35rem;
+  }
+  .edu-meta {
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent2);
+  }
+
+  /* SKILLS */
+  #skills { border-top: 1px solid var(--line); background: var(--bg2); }
+  .skills-categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; border: 1px solid var(--line); }
+  .skill-cat {
+    padding: 1.75rem; background: var(--bg2); border: 1px solid var(--line); transition: background 0.2s;
+  }
+  .skill-cat:hover { background: var(--bg3); }
+  .skill-cat-label {
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.9rem;
+  }
+  .skill-cat-title { font-size: 1.1rem; font-weight: 300; margin-bottom: 0.6rem; }
+  .skill-list {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    color: var(--soft); line-height: 1.9; letter-spacing: 0.03em;
+  }
+
+  /* PROJECTS */
+  #projects { border-top: 1px solid var(--line); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--bg2); border: 1px solid var(--line); padding: 2rem;
+    position: relative; transition: border-color 0.3s, transform 0.3s; overflow: hidden;
+  }
+  .project-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, var(--accent2), transparent);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+  }
+  .project-card:hover { border-color: var(--line2); transform: translateY(-3px); }
+  .project-card:hover::after { transform: scaleX(1); }
+  .project-num {
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    color: var(--accent2); letter-spacing: 0.1em; margin-bottom: 1rem;
+  }
+  .project-title { font-size: 1.3rem; font-weight: 300; margin-bottom: 0.6rem; }
+  .project-desc { color: var(--soft); font-size: 0.95rem; font-weight: 300; margin-bottom: 1.25rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 0.2rem 0.55rem;
+  }
+
+  /* CERTIFICATIONS & ACHIEVEMENTS */
+  #certs { border-top: 1px solid var(--line); background: var(--bg2); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .cert-list, .ach-list { list-style: none; }
+  .cert-list li, .ach-list li {
+    border-top: 1px solid var(--line); padding: 1rem 0;
+    color: var(--soft); font-size: 1rem; font-weight: 300;
+    display: flex; align-items: baseline; gap: 0.75rem;
+  }
+  .cert-list li::before, .ach-list li::before {
+    content: '—'; color: var(--accent2); font-family: 'DM Mono', monospace; font-size: 0.7rem; flex-shrink: 0;
+  }
+  .sub-title {
+    font-size: 1.5rem; font-weight: 300; margin-bottom: 1.5rem;
+  }
+  .sub-title em { font-style: italic; color: var(--accent); }
+
+  /* CONTACT */
+  #contact { border-top: 1px solid var(--line); }
+  .contact-inner { max-width: 700px; }
+  .contact-inner > p { font-size: 1.1rem; color: var(--soft); font-weight: 300; margin-bottom: 3rem; }
+  .contact-links { display: flex; flex-direction: column; }
+  .contact-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 0; border-top: 1px solid var(--line);
+    text-decoration: none; color: var(--text); transition: padding-left 0.3s;
+  }
+  .contact-link:last-child { border-bottom: 1px solid var(--line); }
+  .contact-link:hover { padding-left: 0.75rem; }
+  .contact-link-label { font-size: 1.2rem; font-weight: 300; }
+  .contact-link-val {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    color: var(--muted); letter-spacing: 0.04em;
+  }
+  .contact-link:hover .contact-link-label { color: var(--accent); }
+  .contact-arrow { font-size: 1rem; color: var(--muted); transition: transform 0.3s, color 0.3s; }
+  .contact-link:hover .contact-arrow { transform: translateX(4px); color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 2.5rem 4rem; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p {
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .reveal {
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.25rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero, section, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .hero-scroll { display: none; }
+    .about-grid, .edu-grid, .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    .about-aside { padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <span class="nav-logo">D·S·R</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">Electronics &amp; Embedded Systems Engineer</p>
+  <h1 class="hero-name">Dinesh<br><em>Ramesh</em></h1>
+  <p class="hero-title">Hardware design · PCB Design · Embedded Programming · C/C++ · Python</p>
+  <p class="hero-tagline"></p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn btn-primary">Get in touch</a>
+    <a href="#projects" class="btn btn-outline">View projects</a>
+  </div>
+  <span class="hero-scroll">Scroll</span>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — About</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title reveal">Building at the edge of <em>hardware &amp; software</em></h2>
+      <div class="about-text reveal">
+        <p>I'm an Electronics &amp; Embedded Systems engineer with a Master's from École supérieure d'ingénieurs en génie électrique, France, and a background in Electronics &amp; Communication Engineering from Loyola-ICAM College of Engineering and Technology, India.</p>
+        <p>Currently interning at Orange Innovations in Sophia Antipolis, I have developed Python and C/C++ based RF switching automation and design PCB boards from schematic to layout using KiCad, bridging the gap between hardware infrastructure and intelligent software control.</p>
+        <p>I thrive in multidisciplinary teams and enjoy working across the full stack of embedded development: from low-level microcontroller firmware to computer vision and IoT applications.</p>
+        <p>Outside the lab, I built my work ethic in kitchens — starting as a dishwasher and working my way up to assistant chef. I bring that same drive to every engineering challenge.</p>
+      </div>
+    </div>
+    <div class="about-aside reveal">
+      <div class="about-stat">
+        <span class="about-stat-label">Location</span>
+        <span class="about-stat-val">Sophia Antipolis, France</span>
+      </div>
+      <div class="about-stat">
+        <span class="about-stat-label">Currently</span>
+        <span class="about-stat-val">Intern @ Orange Innovations</span>
+      </div>
+      <div class="about-stat">
+        <span class="about-stat-label">Seeking</span>
+        <span class="about-stat-val">Full-time role</span>
+      </div>
+      <div class="about-stat">
+        <span class="about-stat-label">Languages</span>
+        <span class="about-stat-val">English · French · Tamil</span>
+      </div>
+      <div class="about-stat">
+        <span class="about-stat-label">Availability</span>
+        <span class="about-stat-val">Open to offers</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">02 — Experience</div>
+  <h2 class="section-title reveal">Where I've <em>worked</em></h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <p class="timeline-date">Mar 2026 — Present</p>
+      <h3 class="timeline-role">Network &amp; Infrastructure Engineer <em>Intern</em></h3>
+      <p class="timeline-company">Orange Innovations — Sophia Antipolis, France</p>
+      <div class="timeline-desc">
+        <ul>
+          <li>Developed Python and C/C++ based automation software for RF switch control, enabling automated signal routing across multiple RF paths with minimal manual intervention.</li>
+          <li>Designed and developed PCB boards to support RF switching infrastructure and test setups, from schematic to layout using KiCad.</li>
+          <li>Integrated RF hardware interfaces with communication protocols to embed switching logic into existing network infrastructure.</li>
+        </ul>
+      </div>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Python</span>
+        <span class="timeline-tag">C/C++</span>
+        <span class="timeline-tag">RF Systems</span>
+        <span class="timeline-tag">PCB Design</span>
+        <span class="timeline-tag">KiCad</span>
+        <span class="timeline-tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <p class="timeline-date">May 2021 — Jun 2021</p>
+      <h3 class="timeline-role">Computer Vision &amp; IoT <em>Intern</em></h3>
+      <p class="timeline-company">The Sparks Foundation — India (Remote)</p>
+      <div class="timeline-desc">
+        <ul>
+          <li>Built a real-time color detection tool in Python/OpenCV, identifying color names from an 865-entry dataset based on cursor position in a live video feed.</li>
+        </ul>
+      </div>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Python</span>
+        <span class="timeline-tag">OpenCV</span>
+        <span class="timeline-tag">Computer Vision</span>
+        <span class="timeline-tag">IoT</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <p class="timeline-date">Part-time</p>
+      <h3 class="timeline-role">Assistant <em>Chef</em></h3>
+      <p class="timeline-company">French Restaurant — Rouen, France</p>
+      <div class="timeline-desc">
+        <p>Progressed from dishwasher to assistant chef — building discipline, precision under pressure, and strong teamwork in a demanding professional kitchen environment.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <p class="timeline-date">Part-time</p>
+      <h3 class="timeline-role">Polyvalent Team <em>Member</em></h3>
+      <p class="timeline-company">G20 Supermarket — Rouen, France</p>
+      <div class="timeline-desc">
+        <p>Handled stocking, customer service, and cashier duties across departments. Developed strong communication and time management in a fast-paced retail environment.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">03 — Education</div>
+  <h2 class="section-title reveal">Academic <em>background</em></h2>
+  <div class="edu-grid reveal">
+    <div class="edu-card">
+      <p class="edu-meta">2023 — 2025</p>
+      <h3 class="edu-degree">Masters in <em>Electronic Embedded Systems</em></h3>
+      <p class="edu-school">ESIGELEC — École supérieure d'ingénieurs en génie électrique</p>
+      <p class="edu-meta">Rouen, France</p>
+    </div>
+    <div class="edu-card">
+      <p class="edu-meta">2018 — 2022</p>
+      <h3 class="edu-degree">B.E. in <em>Electronics &amp; Communication Engineering</em></h3>
+      <p class="edu-school">LICET — Loyola-ICAM College of Engineering and Technology</p>
+      <p class="edu-meta">Chennai, India</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">04 — Skills</div>
+  <h2 class="section-title reveal">Technical <em>toolkit</em></h2>
+  <div class="skills-categories reveal">
+    <div class="skill-cat">
+      <p class="skill-cat-label">Programming</p>
+      <p class="skill-cat-title">Languages</p>
+      <p class="skill-list">C/C++<br>Python<br>Embedded C<br>SQL</p>
+    </div>
+    <div class="skill-cat">
+      <p class="skill-cat-label">Protocols</p>
+      <p class="skill-cat-title">Communication</p>
+      <p class="skill-list">I2C<br>SPI<br>CAN<br>RS485 / RS232</p>
+    </div>
+    <div class="skill-cat">
+      <p class="skill-cat-label">Hardware</p>
+      <p class="skill-cat-title">Design</p>
+      <p class="skill-list">PCB Design<br>Circuit Design</p>
+    </div>
+    <div class="skill-cat">
+      <p class="skill-cat-label">Microcontrollers</p>
+      <p class="skill-cat-title">Processors</p>
+      <p class="skill-list">STM32 · MSP430<br>Raspberry Pi<br>Arduino<br>NVIDIA Jetson TX2<br>ESP32</p>
+    </div>
+    <div class="skill-cat">
+      <p class="skill-cat-label">Developer Tools</p>
+      <p class="skill-cat-title">Toolchain</p>
+      <p class="skill-list">Visual Studio · VS Code<br>MATLAB<br>KiCad<br>PSpice/LTspice<br>LaTeX<br>Code Composer Studio<br>
+    </div>
+    <div class="skill-cat">
+      <p class="skill-cat-label">Soft Skills</p>
+      <p class="skill-cat-title">The other toolkit</p>
+      <p class="skill-list">Problem-solving<br>Cross-functional teamwork<br>Adaptability<br>Technical communication<br>Time management</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">05 — Projects</div>
+  <h2 class="section-title reveal">Things I've <em>built</em></h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <p class="project-num">001</p>
+      <h3 class="project-title">GPS-Independent Tracking System</h3>
+      <p class="project-desc">Built an active proximity tracking system using a single LoRa receiver to locate a compact transmitter — no GPS required.</p>
+      <div class="project-tags">
+        <span class="project-tag">Raspberry Pi 3</span>
+        <span class="project-tag">LoRa SX1278</span>
+        <span class="project-tag">Arduino UNO</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <p class="project-num">002</p>
+      <h3 class="project-title">Autonomous Rover Robot</h3>
+      <p class="project-desc">Designed a human-following robot using computer vision for detection and tracking, deployed on Jetson TX2 with Arduino in a master-slave architecture.</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">OpenCV</span>
+        <span class="project-tag">Embedded C</span>
+        <span class="project-tag">NVIDIA Jetson TX2</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <p class="project-num">003</p>
+      <h3 class="project-title">ANFIS &amp; PSO Hybrid MPPT</h3>
+      <p class="project-desc">Simulated a hybrid MPPT algorithm combining ANFIS and PSO for efficient global optimisation under partial shading and variable irradiance in photovoltaic arrays.</p>
+      <div class="project-tags">
+        <span class="project-tag">MATLAB</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <p class="project-num">004</p>
+      <h3 class="project-title">Hub-Motor Smart Electric Scooter</h3>
+      <p class="project-desc">Co-developed an AI-assisted electric scooter achieving 140 km range per charge at up to 80 km/h. Semi-finalist, India Innovation Challenge Design Contest 2019 (Texas Instruments).</p>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">TensorFlow</span>
+        <span class="project-tag">OpenCV</span>
+        <span class="project-tag">Jetson TX2</span>
+        <span class="project-tag">Embedded C</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTS & ACHIEVEMENTS -->
+<section id="certs">
+  <div class="section-label">06 — Recognition</div>
+  <div class="two-col reveal">
+    <div>
+      <h3 class="sub-title"><em>Certifications</em></h3>
+      <ul class="cert-list">
+        <li>AWS Cloud Solutions Architect</li>
+        <li>ARM Cortex (STM32) Fundamentals: Building Embedded Systems</li>
+        <li>Embedded Systems using C</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub-title"><em>Achievements</em></h3>
+      <ul class="ach-list">
+        <li>Semi-finalist, India Innovation Challenge Design Contest 2019 (Texas Instruments) — Smart Electric Scooter</li>
+        <li>Vice-President, "The Eco Club", LICET (2019–2021)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">07 — Contact</div>
+  <div class="contact-inner">
+    <h2 class="section-title reveal">Let's <em>connect</em></h2>
+    <p class="reveal">Open to full-time roles in Electronics, Embedded Systems, or Communication Networks fields. Feel free to reach out.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:dinesh.ramesh1600@gmail.com" class="contact-link">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-val">dinesh.ramesh1600@gmail.com</span>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a href="https://linkedin.com/in/dinesh-subramaniam-" target="_blank" class="contact-link">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-val">Dinesh Subramaniam Ramesh</span>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a href="tel:+33769323696" class="contact-link">
+        <span class="contact-link-label">Phone</span>
+        <span class="contact-link-val">+33 7 69 32 36 96</span>
+        <span class="contact-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Dinesh Subramaniam Ramesh</p>
+  <p>Sophia Antipolis, France</p>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
